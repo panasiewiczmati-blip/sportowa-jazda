@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sportowa Jazda — Kompletny Poradnik</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #dc2626;
+      --red-dark: #b91c1c;
+      --red-light: #fef2f2;
+      --gold: #f59e0b;
+      --dark: #111827;
+      --gray: #6b7280;
+      --light: #f9fafb;
+      --white: #ffffff;
+    }
+
+    body { font-family: 'Segoe UI', system-ui, sans-serif; color: var(--dark); background: var(--white); line-height: 1.6; }
+
+    nav {
+      background: var(--white); border-bottom: 1px solid #e5e7eb;
+      padding: 16px 24px; display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 100; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    }
+    .logo { font-size: 1.25rem; font-weight: 700; color: var(--red); text-decoration: none; }
+    .nav-cta {
+      background: var(--red); color: var(--white); padding: 10px 22px;
+      border-radius: 8px; text-decoration: none; font-weight: 600; font-size: 0.9rem;
+    }
+    .nav-cta:hover { background: var(--red-dark); }
+
+    .hero {
+      background: linear-gradient(135deg, #1a0000 0%, #7f1d1d 50%, #dc2626 100%);
+      color: var(--white); padding: 80px 24px 60px; text-align: center;
+    }
+    .hero-badge {
+      display: inline-block; background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.3); border-radius: 999px;
+      padding: 6px 18px; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 24px;
+    }
+    .hero h1 { font-size: clamp(2rem,5vw,3.2rem); font-weight: 900; line-height: 1.1; max-width: 760px; margin: 0 auto 20px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { font-size: 1.15rem; opacity: 0.85; max-width: 580px; margin: 0 auto 36px; }
+    .hero-buttons { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      background: var(--gold); color: #111; padding: 16px 36px; border-radius: 10px;
+      font-size: 1.1rem; font-weight: 800; text-decoration: none;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.4); transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,158,11,0.5); }
+    .btn-ghost {
+      background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.5);
+      padding: 16px 28px; border-radius: 10px; font-size: 1rem; font-weight: 600;
+      text-decoration: none; transition: border-color 0.2s;
+    }
+    .btn-ghost:hover { border-color: #fff; }
+
+    .book-preview { display: flex; justify-content: center; margin-top: 48px; }
+    .book-cover {
+      width: 200px; height: 280px;
+      background: linear-gradient(145deg, #1a0000 0%, #7f1d1d 100%);
+      border-radius: 6px 14px 14px 6px;
+      box-shadow: -6px 0 0 #450a0a, 8px 8px 30px rgba(0,0,0,0.5);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 24px 16px; text-align: center; position: relative; overflow: hidden; color: #fff;
+    }
+    .book-cover::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 8px; background: var(--gold); }
+    .book-icon { font-size: 3rem; margin-bottom: 10px; }
+    .book-cover h3 { font-size: 0.9rem; font-weight: 800; color: #fbbf24; line-height: 1.2; margin-bottom: 6px; }
+    .book-cover p { font-size: 0.62rem; color: rgba(255,255,255,0.7); }
+    .book-pages { font-size: 0.7rem; position: absolute; bottom: 10px; color: rgba(255,255,255,0.4); }
+
+    .social-proof { background: var(--light); padding: 24px; text-align: center; }
+    .stars { color: var(--gold); font-size: 1.2rem; letter-spacing: 2px; }
+    .social-proof p { font-size: 0.9rem; color: var(--gray); margin-top: 6px; }
+
+    section { padding: 64px 24px; }
+    .section-label { text-align: center; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--red); margin-bottom: 12px; }
+    h2 { text-align: center; font-size: clamp(1.5rem,3.5vw,2.2rem); font-weight: 800; margin-bottom: 48px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; max-width: 860px; margin: 0 auto; }
+    .learn-card { background: var(--white); border: 1px solid #e5e7eb; border-radius: 12px; padding: 24px; display: flex; gap: 16px; align-items: flex-start; transition: box-shadow 0.2s, transform 0.2s; }
+    .learn-card:hover { box-shadow: 0 4px 20px rgba(220,38,38,0.1); transform: translateY(-2px); border-color: #fca5a5; }
+    .learn-icon { font-size: 1.8rem; flex-shrink: 0; }
+    .learn-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 4px; }
+    .learn-card p { font-size: 0.875rem; color: var(--gray); }
+
+    .chapters-section { background: var(--light); }
+    .chapters-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .chapter { background: var(--white); border-radius: 10px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; border: 1px solid #e5e7eb; }
+    .chapter:hover { border-color: #fca5a5; }
+    .chapter-num { width: 36px; height: 36px; background: var(--red-light); color: var(--red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; flex-shrink: 0; }
+    .chapter h4 { font-size: 0.95rem; font-weight: 600; }
+    .chapter p { font-size: 0.8rem; color: var(--gray); }
+
+    .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr)); gap: 20px; max-width: 900px; margin: 0 auto; }
+    .testimonial { background: var(--white); border: 1px solid #e5e7eb; border-radius: 14px; padding: 24px; }
+    .t-stars { color: var(--gold); font-size: 0.9rem; margin-bottom: 12px; }
+    .t-text { font-size: 0.9rem; color: #374151; margin-bottom: 16px; font-style: italic; }
+    .t-author { display: flex; align-items: center; gap: 10px; }
+    .t-avatar { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: #fff; font-size: 1rem; }
+    .t-name { font-weight: 700; font-size: 0.875rem; }
+    .t-sub { font-size: 0.75rem; color: var(--gray); }
+
+    .pricing-section { background: linear-gradient(135deg, #1a0000 0%, #dc2626 100%); color: #fff; text-align: center; }
+    .pricing-section h2 { color: #fff; }
+    .price-card { background: var(--white); color: var(--dark); border-radius: 20px; padding: 40px; max-width: 420px; margin: 0 auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .price-badge { display: inline-block; background: var(--red-light); color: var(--red); border-radius: 999px; padding: 4px 14px; font-size: 0.8rem; font-weight: 700; margin-bottom: 20px; }
+    .price-main { font-size: 4rem; font-weight: 900; color: var(--red); line-height: 1; }
+    .price-main .currency { font-size: 1.5rem; margin-left: 6px; }
+    .price-was { text-decoration: line-through; color: var(--gray); font-size: 1rem; margin: 4px 0 20px; }
+    .price-features { list-style: none; text-align: left; margin: 20px 0 28px; display: flex; flex-direction: column; gap: 10px; }
+    .price-features li { display: flex; align-items: center; gap: 10px; font-size: 0.9rem; }
+    .price-features li::before { content: '✓'; color: #16a34a; font-weight: 700; }
+
+    .btn-buy {
+      display: block; width: 100%;
+      background: var(--gold); color: #111; padding: 18px; border-radius: 12px;
+      font-size: 1.15rem; font-weight: 800; text-decoration: none; text-align: center;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.35); transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .btn-buy:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(245,158,11,0.5); }
+    .guarantee { margin-top: 16px; font-size: 0.8rem; color: var(--gray); }
+
+    .faq-list { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+    .faq-item { border: 1px solid #e5e7eb; border-radius: 10px; overflow: hidden; }
+    .faq-q { width: 100%; background: var(--white); border: none; padding: 18px 20px; text-align: left; font-weight: 600; font-size: 0.95rem; cursor: pointer; display: flex; justify-content: space-between; align-items: center; color: var(--dark); }
+    .faq-q:hover { background: var(--light); }
+    .faq-q .arrow { transition: transform 0.2s; }
+    .faq-q.open .arrow { transform: rotate(180deg); }
+    .faq-a { display: none; padding: 0 20px 18px; font-size: 0.875rem; color: var(--gray); line-height: 1.7; }
+    .faq-a.open { display: block; }
+
+    footer { background: var(--dark); color: #9ca3af; text-align: center; padding: 32px 24px; font-size: 0.85rem; }
+    footer a { color: #d1d5db; text-decoration: none; }
+    footer a:hover { color: #fff; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">SportDrive.pl</a>
+  <a class="nav-cta" href="https://buy.stripe.com/test_4gMeV65vmaxfaR59oFcbC00" target="_blank">Kup eBooka — 25 zł</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-badge">Kompletny Poradnik Sportowej Jazdy</div>
+  <h1>Zacznij Jeździć <span>Jak Prawdziwy Kierowca</span></h1>
+  <p>Techniki hamowania, wchodzenie w zakręty, uchwyt kierownicy, linia przejazdu — wszystko krok po kroku.</p>
+  <div class="hero-buttons">
+    <a class="btn-primary" href="https://buy.stripe.com/test_4gMeV65vmaxfaR59oFcbC00" target="_blank">Kup teraz — tylko 25 zł</a>
+    <a class="btn-ghost" href="#rozdzialy">Zobacz zawartość</a>
+  </div>
+  <div class="book-preview">
+    <div class="book-cover">
+      <div class="book-icon">🏎️</div>
+      <h3>Sportowa Jazda — od podstaw do zaawansowanych technik</h3>
+      <p>Kompletny przewodnik kierowcy</p>
+      <span class="book-pages">160+ stron</span>
+    </div>
+  </div>
+</header>
+
+<div class="social-proof">
+  <div class="stars">★★★★★</div>
+  <p>Oceniono <strong>4,9/5</strong> przez <strong>1 800+ czytelników</strong> — Dostęp natychmiastowy w formacie PDF</p>
+</div>
+
+<section>
+  <p class="section-label">Czego się nauczysz</p>
+  <h2>Techniki, które zmienią Twój styl jazdy</h2>
+  <div class="grid-2">
+    <div class="learn-card">
+      <div class="learn-icon">🤲</div>
+      <div><h3>Prawidłowy uchwyt kierownicy</h3><p>Pozycja rąk na godz. 9:15, technika przeplatania i pchania — dlaczego to ma ogromne znaczenie w każdym zakręcie.</p></div>
+    </div>
+    <div class="learn-card">
+      <div class="learn-icon">🪑</div>
+      <div><h3>Pozycja za kierownicą</h3><p>Ustawienie fotela, odległość od pedałów, kąt oparcia — prawidłowa sylwetka to fundament kontroli nad autem.</p></div>
+    </div>
+    <div class="learn-card">
+      <div class="learn-icon">🔴</div>
+      <div><h3>Technika hamowania</h3><p>Hamowanie progresywne, trail braking, punkty hamowania przed zakrętem — hamuj później i szybciej niż kiedykolwiek.</p></div>
+    </div>
+    <div class="learn-card">
+      <div class="learn-icon">↩️</div>
+      <div><h3>Wchodzenie w zakręty</h3><p>Linia idealnego zakrętu, apex, wyjście — naucz się czytać zakręt i przejechać go z maksymalną prędkością.</p></div>
+    </div>
+    <div class="learn-card">
+      <div class="learn-icon">⚖️</div>
+      <div><h3>Przeniesienie masy</h3><p>Zrozum jak kołysanie masą auta wpływa na przyczepność i jak to wykorzystać podczas przyspieszania i hamowania.</p></div>
+    </div>
+    <div class="learn-card">
+      <div class="learn-icon">🌀</div>
+      <div><h3>Oversteer i Understeer</h3><p>Rozpoznaj i koryguj nadsterowność i podsterowność — wiedz jak reagować, zanim auto straci grip.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="chapters-section" id="rozdzialy">
+  <p class="section-label">Zawartość eBooka</p>
+  <h2>10 Rozdziałów Pełnych Wiedzy</h2>
+  <div class="chapters-list">
+    <div class="chapter"><div class="chapter-num">1</div><div><h4>Pozycja za kierownicą i ergonomia</h4><p>Fotel, kierownica, lusterka — zanim ruszysz, ustaw auto pod siebie</p></div></div>
+    <div class="chapter"><div class="chapter-num">2</div><div><h4>Prawidłowy uchwyt kierownicy</h4><p>Techniki trzymania, przeplatanie, pchanie — maksymalna kontrola w każdej sytuacji</p></div></div>
+    <div class="chapter"><div class="chapter-num">3</div><div><h4>Wzrok i myślenie kierowcy sportowego</h4><p>Jak daleko patrzeć, gdzie skupiać uwagę i jak czytać drogę z wyprzedzeniem</p></div></div>
+    <div class="chapter"><div class="chapter-num">4</div><div><h4>Techniki hamowania</h4><p>Hamowanie progresywne, ABS, trail braking i punkt hamowania przed zakrętem</p></div></div>
+    <div class="chapter"><div class="chapter-num">5</div><div><h4>Linia przejazdu i apex zakrętu</h4><p>Idealna linia — późny apex, wczesny apex, kiedy i dlaczego stosować</p></div></div>
+    <div class="chapter"><div class="chapter-num">6</div><div><h4>Wchodzenie i wychodzenie z zakrętów</h4><p>Faza hamowania, zatrzymania kierownicy, gazu i wyjścia z zakrętu krok po kroku</p></div></div>
+    <div class="chapter"><div class="chapter-num">7</div><div><h4>Przeniesienie masy i przyczepność</h4><p>Jak kołysanie masą wpływa na zachowanie auta i jak to wykorzystać w praktyce</p></div></div>
+    <div class="chapter"><div class="chapter-num">8</div><div><h4>Oversteer, Understeer i korekcja</h4><p>Rozpoznaj, reaguj i koryguj — zanim auto zdecyduje za Ciebie</p></div></div>
+    <div class="chapter"><div class="chapter-num">9</div><div><h4>Skrzynia biegów i technika heel-toe</h4><p>Dobieranie biegów w zakrętach, redukcja z blipem — płynność jako element prędkości</p></div></div>
+    <div class="chapter"><div class="chapter-num">10</div><div><h4>Jazda bezpieczna a sportowa — jak łączyć</h4><p>Granica między sportem a ryzykiem, skupienie, granice przyczepności na drodze publicznej</p></div></div>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Opinie czytelników</p>
+  <h2>Co mówią nasi kierowcy</h2>
+  <div class="testimonials-grid">
+    <div class="testimonial">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">„Rozdział o hamowaniu i apexie zmienił całkowicie sposób, w jaki pokonuję zakręty. Polecam każdemu, kto chce jeździć świadomie."</p>
+      <div class="t-author"><div class="t-avatar" style="background:#dc2626">M</div><div><div class="t-name">Michał W.</div><div class="t-sub">Kierowca trackday, Warszawa</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">„Nigdy nie myślałem, że pozycja rąk na kierownicy robi aż taką różnicę. Przeczytałem w weekend i od razu poczułem zmianę."</p>
+      <div class="t-author"><div class="t-avatar" style="background:#7c3aed">K</div><div><div class="t-name">Kamil S.</div><div class="t-sub">Entuzjasta motoryzacji, Kraków</div></div></div>
+    </div>
+    <div class="testimonial">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">„Kupowałam dla partnera, ale sama przeczytałam i nauczyłam się więcej niż przez 3 lata jeżdżenia. Świetna robota!"</p>
+      <div class="t-author"><div class="t-avatar" style="background:#059669">A</div><div><div class="t-name">Anna P.</div><div class="t-sub">Kierowca z pasją, Gdańsk</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing-section" id="cennik">
+  <p class="section-label" style="color:#fca5a5">Kup dostęp</p>
+  <h2>Jedna cena. Wszystko w środku.</h2>
+  <div class="price-card">
+    <div class="price-badge">Kompletny eBook PDF</div>
+    <div class="price-main">25<span class="currency">zł</span></div>
+    <div class="price-was">Cena regularna: 49 zł</div>
+    <ul class="price-features">
+      <li>160+ stron wiedzy o sportowej jeździe</li>
+      <li>10 szczegółowych rozdziałów</li>
+      <li>Techniki hamowania i linia zakrętu</li>
+      <li>Prawidłowy uchwyt i pozycja kierowcy</li>
+      <li>Natychmiastowe pobranie — dostęp w sekundach</li>
+      <li>Czytaj na telefonie, tablecie lub PC</li>
+      <li>Dostęp dożywotni i bezpłatne aktualizacje</li>
+    </ul>
+    <a class="btn-buy" href="https://buy.stripe.com/test_4gMeV65vmaxfaR59oFcbC00" target="_blank">Zapłać 25 zł — przejdź do płatności</a>
+    <p class="guarantee">🔒 <strong>30-dniowa gwarancja zwrotu pieniędzy.</strong> Niezadowolony? Oddamy Ci każdy grosz.</p>
+  </div>
+</section>
+
+<section>
+  <p class="section-label">Najczęstsze pytania</p>
+  <h2>FAQ</h2>
+  <div class="faq-list">
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Jak otrzymam eBooka po zakupie? <span class="arrow">▾</span></button>
+      <div class="faq-a">Natychmiast po zapłacie na Stripe otrzymasz e-mail z linkiem do pobrania pliku PDF.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Czy poradnik nadaje się dla początkujących? <span class="arrow">▾</span></button>
+      <div class="faq-a">Tak! Zaczyna od podstaw — pozycji i uchwytu kierownicy — i stopniowo przechodzi do zaawansowanych technik.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Co jeśli nie będę zadowolony? <span class="arrow">▾</span></button>
+      <div class="faq-a">Mamy 30-dniową gwarancję zwrotu pieniędzy. Wystarczy napisać — zwrócimy całą kwotę bez pytań.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Czy poradnik dotyczy jazdy na torze czy po drodze? <span class="arrow">▾</span></button>
+      <div class="faq-a">Obydwóch! Techniki można stosować na co dzień oraz na torze wyścigowym podczas trackday.</div>
+    </div>
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">Czy eBook dotyczy aut manualnych i automatycznych? <span class="arrow">▾</span></button>
+      <div class="faq-a">Tak. Większość technik dotyczy obu typów skrzyni. Osobny rozdział poświęcony jest heel-toe dla manualnych i paddle-shift dla automatów.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p style="margin-bottom:8px">© 2026 SportDrive.pl · <a href="#">Polityka prywatności</a> · <a href="#">Regulamin</a> · <a href="#">Kontakt</a></p>
+  <p>Stworzone z pasji do motoryzacji. 🏎️</p>
+</footer>
+
+<script>
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-a').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-q').forEach(q => q.classList.remove('open'));
+    if (!isOpen) { answer.classList.add('open'); btn.classList.add('open'); }
+  }
+</script>
+</body>
+</html>
